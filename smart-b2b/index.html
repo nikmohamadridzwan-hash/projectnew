@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>SMART B2B Reels</title>
+<style>
+  html,body{margin:0;background:#0b1f5c;font-family:Inter,sans-serif;color:#fff;}
+  nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px;}
+  nav a{color:#fff;background:#1d3fd6;padding:6px 10px;border-radius:14px;text-decoration:none;font-size:13px;}
+  canvas{display:block;height:calc(100vh - 60px);width:auto;max-width:100%;margin:0 auto;}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="reels.js"></script>
+<script src="engine.js"></script>
+<script>
+  // Preview: index.html?reel=3 loops reel 3 in real time. render.js adds &render.
+  document.getElementById('nav').innerHTML = REELS.map((r, i) => `<a href="?reel=${i + 1}">${i + 1}. ${r.title}</a>`).join('');
+  if (!new URLSearchParams(location.search).has('render')) ready.then(() => {
+    const r = REELS[(+(new URLSearchParams(location.search).get('reel') || 1)) - 1], t0 = performance.now();
+    (function loop() { renderFrame(((performance.now() - t0) / 1000) % r.dur); requestAnimationFrame(loop); })();
+  });
+</script>
+</body>
+</html>
