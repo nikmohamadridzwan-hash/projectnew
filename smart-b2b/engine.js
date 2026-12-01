@@ -456,6 +456,7 @@ function setup(reel) { let t = 0; reel.scenes.forEach(s => { s.a = t; t += s.d; 
 REELS.forEach(setup);
 window.reelInfo = () => REELS.map((r, i) => ({ idx: i + 1, slug: r.slug, title: r.title, dur: r.dur }));
 window.setReel = i => { REEL_IDX = i; };
+window.setDurations = (i, ds) => { const r = REELS[i - 1]; r.scenes.forEach((s, k) => { s.d = ds[k]; }); setup(r); return r.dur; };
 
 window.renderFrame = function (t) {
   const reel = REELS[REEL_IDX - 1];
